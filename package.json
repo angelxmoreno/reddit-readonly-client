@@ -21,6 +21,7 @@
     "build": "bun run build:clean && bun run build:tsc",
     "build:clean": "rm -rf dist",
     "build:tsc": "tsc",
+    "docs": "typedoc --options typedoc.json",
     "test": "bun run test:unit",
     "test:unit": "bun test tests/unit",
     "test:watch": "bun test tests/unit --watch",
@@ -56,6 +57,7 @@
     "@types/bun": "latest",
     "@types/node": "^25.5.2",
     "keyv": "^5.6.0",
+    "typedoc": "^0.28.18",
     "typescript": "^5.7.3"
   },
   "dependencies": {

@@ -1,19 +1,42 @@
 import type { Store } from '@keyvhq/core';
 
+/**
+ * Runtime configuration for the cache adapter layer.
+ */
 export interface CacheConfig {
+  /** Keyv-compatible backing store. */
   store?: Store<unknown>;
+  /** Time to live in seconds for cached entries. */
   ttl: number;
+  /** Enables or disables cache reads and writes. */
   enabled: boolean;
+  /** Prefix prepended to every generated cache key. */
   keyPrefix: string;
 }
 
+/**
+ * Thin wrapper around a Keyv-compatible store.
+ *
+ * @remarks
+ * Cache failures are treated as non-fatal and are swallowed with warnings so
+ * the client can continue to serve live responses.
+ */
 export class CacheLayer {
   protected readonly config: CacheConfig;
 
+  /**
+   * @param config - Cache behavior and store configuration.
+   */
   constructor(config: CacheConfig) {
     this.config = config;
   }
 
+  /**
+   * Reads a value from the cache.
+   *
+   * @param key - Logical cache key without the configured prefix.
+   * @returns The cached value, or `undefined` if the cache is disabled, empty, or fails.
+   */
   async get<T>(key: string): Promise<T | undefined> {
     if (!this.config.enabled || !this.config.store) {
       return undefined;
@@ -29,6 +52,13 @@ export class CacheLayer {
     }
   }
 
+  /**
+   * Stores a value in the cache.
+   *
+   * @param key - Logical cache key without the configured prefix.
+   * @param value - Value to cache.
+   * @returns A promise that resolves when the write attempt completes.
+   */
   async set<T>(key: string, value: T): Promise<void> {
     if (!this.config.enabled || !this.config.store) {
       return;
@@ -42,6 +72,12 @@ export class CacheLayer {
     }
   }
 
+  /**
+   * Deletes a single cache entry.
+   *
+   * @param key - Logical cache key without the configured prefix.
+   * @returns A promise that resolves when the delete attempt completes.
+   */
   async delete(key: string): Promise<void> {
     if (!this.config.enabled || !this.config.store) {
       return;
@@ -55,6 +91,11 @@ export class CacheLayer {
     }
   }
 
+  /**
+   * Clears the backing store when the adapter supports it.
+   *
+   * @returns A promise that resolves when the clear attempt completes.
+   */
   async clear(): Promise<void> {
     if (!this.config.enabled || !this.config.store) {
       return;
@@ -73,6 +114,11 @@ export class CacheLayer {
     return `${this.config.keyPrefix}${key}`;
   }
 
+  /**
+   * Reports whether cache reads and writes are currently active.
+   *
+   * @returns `true` when caching is enabled and a store is configured.
+   */
   isEnabled(): boolean {
     return this.config.enabled && !!this.config.store;
   }

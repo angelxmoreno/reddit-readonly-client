@@ -1,10 +1,16 @@
 import { z } from 'zod';
 
+/**
+ * Base schema shared by Reddit "thing" responses.
+ */
 export const RedditBaseSchema = z.object({
   kind: z.string(),
   data: z.record(z.string(), z.unknown()),
 });
 
+/**
+ * Generic Reddit listing schema for mixed child payloads.
+ */
 export const RedditListingSchema = z.object({
   kind: z.literal('Listing'),
   data: z.object({
@@ -13,10 +19,13 @@ export const RedditListingSchema = z.object({
     children: z.array(RedditBaseSchema),
     after: z.string().nullable(),
     before: z.string().nullable(),
-    geo_filter: z.string().optional(),
+    geo_filter: z.string().nullable().optional(),
   }),
 });
 
+/**
+ * Schema for Reddit media payloads attached to posts.
+ */
 export const MediaSchema = z.object({
   type: z.string().optional(),
   oembed: z.object({
@@ -49,6 +58,9 @@ export const MediaSchema = z.object({
   }).optional(),
 }).optional();
 
+/**
+ * Schema for Reddit preview images and preview videos.
+ */
 export const PreviewSchema = z.object({
   images: z.array(z.object({
     source: z.object({
@@ -79,6 +91,9 @@ export const PreviewSchema = z.object({
   }).optional(),
 }).optional();
 
+/**
+ * Schema for Reddit flair payloads.
+ */
 export const FlairSchema = z.object({
   richtext: z.array(z.object({
     e: z.string(),
@@ -93,8 +108,13 @@ export const FlairSchema = z.object({
   template_id: z.string().optional(),
 }).optional();
 
+/** Parsed type for {@link RedditBaseSchema}. */
 export type RedditBase = z.infer<typeof RedditBaseSchema>;
+/** Parsed type for {@link RedditListingSchema}. */
 export type RedditListing = z.infer<typeof RedditListingSchema>;
+/** Parsed type for {@link MediaSchema}. */
 export type Media = z.infer<typeof MediaSchema>;
+/** Parsed type for {@link PreviewSchema}. */
 export type Preview = z.infer<typeof PreviewSchema>;
+/** Parsed type for {@link FlairSchema}. */
 export type Flair = z.infer<typeof FlairSchema>;

@@ -76,6 +76,9 @@ const UserBaseDataSchema = z.object({
   accept_pms: true,
 }).passthrough();
 
+/**
+ * Schema for full user profile data returned by `/user/{name}/about.json`.
+ */
 export const UserProfileDataSchema = UserBaseDataSchema.extend({
   awardee_karma: z.number().optional(),
   awarder_karma: z.number().optional(),
@@ -83,11 +86,17 @@ export const UserProfileDataSchema = UserBaseDataSchema.extend({
   comment_karma: z.number().optional(),
 });
 
+/**
+ * Schema for a user profile "thing" wrapper.
+ */
 export const UserProfileSchema = z.object({
   kind: z.literal('t2'),
   data: UserProfileDataSchema,
 });
 
+/**
+ * Schema for user results returned by Reddit search.
+ */
 export const UserSearchResultDataSchema = UserBaseDataSchema.extend({
   comment_karma: z.number(),
 }).omit({
@@ -95,11 +104,17 @@ export const UserSearchResultDataSchema = UserBaseDataSchema.extend({
   accept_pms: true,
 });
 
+/**
+ * Schema for a user search-result "thing" wrapper.
+ */
 export const UserSearchResultSchema = z.object({
   kind: z.literal('t2'),
   data: UserSearchResultDataSchema,
 });
 
+/**
+ * Schema for user overview, submitted, and comment listings.
+ */
 export const UserContentListingSchema = z.object({
   kind: z.literal('Listing'),
   data: z.object({
@@ -111,6 +126,9 @@ export const UserContentListingSchema = z.object({
   }),
 });
 
+/**
+ * Schema for Reddit search listings across supported result kinds.
+ */
 export const SearchResultSchema = z.object({
   kind: z.literal('Listing'),
   data: z.object({
@@ -123,9 +141,15 @@ export const SearchResultSchema = z.object({
   }),
 });
 
+/** Parsed type for {@link UserProfileDataSchema}. */
 export type UserProfileData = z.infer<typeof UserProfileDataSchema>;
+/** Parsed type for {@link UserProfileSchema}. */
 export type UserProfile = z.infer<typeof UserProfileSchema>;
+/** Parsed type for {@link UserSearchResultDataSchema}. */
 export type UserSearchResultData = z.infer<typeof UserSearchResultDataSchema>;
+/** Parsed type for {@link UserSearchResultSchema}. */
 export type UserSearchResult = z.infer<typeof UserSearchResultSchema>;
+/** Parsed type for {@link UserContentListingSchema}. */
 export type UserContentListing = z.infer<typeof UserContentListingSchema>;
+/** Parsed type for {@link SearchResultSchema}. */
 export type SearchResults = z.infer<typeof SearchResultSchema>;

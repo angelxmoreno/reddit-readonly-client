@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+/**
+ * Schema for subreddit metadata returned by Reddit listing and search endpoints.
+ */
 export const SubredditDataSchema = z.object({
   user_flair_background_color: z.string().nullable().optional(),
   submit_text_html: z.string().nullable().optional(),
@@ -95,10 +98,15 @@ export const SubredditDataSchema = z.object({
   mobile_banner_image: z.string().nullable().optional(),
 }).passthrough();
 
+/**
+ * Schema for a subreddit "thing" wrapper.
+ */
 export const SubredditInfoSchema = z.object({
   kind: z.literal('t5'),
   data: SubredditDataSchema,
 });
 
+/** Parsed type for {@link SubredditDataSchema}. */
 export type SubredditData = z.infer<typeof SubredditDataSchema>;
+/** Parsed type for {@link SubredditInfoSchema}. */
 export type SubredditInfo = z.infer<typeof SubredditInfoSchema>;

@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { FlairSchema } from './common.js';
 
+/**
+ * Schema for Reddit `more` placeholders inside comment trees.
+ */
 export const MoreCommentsSchema = z.object({
   kind: z.literal('more'),
   data: z.object({
@@ -13,6 +16,13 @@ export const MoreCommentsSchema = z.object({
   }),
 });
 
+/**
+ * Schema for a Reddit comment payload.
+ *
+ * @remarks
+ * The schema is recursive through the `replies` field so nested comment listings
+ * can be validated without losing type information.
+ */
 export const CommentDataSchema: z.ZodTypeAny = z.object({
   subreddit_id: z.string(),
   approved_at_utc: z.number().nullable().optional(),
@@ -86,11 +96,17 @@ export const CommentDataSchema: z.ZodTypeAny = z.object({
   stickied: z.boolean().optional(),
 }).passthrough();
 
+/**
+ * Schema for a comment "thing" wrapper.
+ */
 export const CommentSchema: z.ZodTypeAny = z.object({
   kind: z.literal('t1'),
   data: CommentDataSchema,
 });
 
+/**
+ * Schema for a listing that contains comments and `more` placeholders.
+ */
 export const CommentListingSchema: z.ZodTypeAny = z.object({
   kind: z.literal('Listing'),
   data: z.object({
@@ -102,7 +118,11 @@ export const CommentListingSchema: z.ZodTypeAny = z.object({
   }),
 });
 
+/** Parsed type for {@link CommentDataSchema}. */
 export type CommentData = z.infer<typeof CommentDataSchema>;
+/** Parsed type for {@link CommentSchema}. */
 export type Comment = z.infer<typeof CommentSchema>;
+/** Parsed type for {@link MoreCommentsSchema}. */
 export type MoreComments = z.infer<typeof MoreCommentsSchema>;
+/** Parsed type for {@link CommentListingSchema}. */
 export type CommentListing = z.infer<typeof CommentListingSchema>;

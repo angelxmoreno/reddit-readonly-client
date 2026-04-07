@@ -2,6 +2,13 @@ import { z } from 'zod';
 import { MediaSchema, PreviewSchema, FlairSchema } from './common.js';
 import { CommentListingSchema } from './comment.js';
 
+/**
+ * Schema for a Reddit post payload.
+ *
+ * @remarks
+ * Optional fields remain permissive because Reddit omits many values depending
+ * on media type, listing source, and account state.
+ */
 export const PostDataSchema = z.object({
   approved_at_utc: z.number().nullable().optional(),
   subreddit: z.string(),
@@ -117,11 +124,17 @@ export const PostDataSchema = z.object({
   link_flair: FlairSchema,
 }).passthrough();
 
+/**
+ * Schema for a post "thing" wrapper.
+ */
 export const PostSchema = z.object({
   kind: z.literal('t3'),
   data: PostDataSchema,
 });
 
+/**
+ * Schema for a listing that only contains posts.
+ */
 export const SubredditListingSchema = z.object({
   kind: z.literal('Listing'),
   data: z.object({
@@ -134,12 +147,19 @@ export const SubredditListingSchema = z.object({
   }),
 });
 
+/**
+ * Schema for the tuple returned by Reddit comment-page endpoints.
+ */
 export const PostWithCommentsSchema = z.tuple([
   SubredditListingSchema,
   CommentListingSchema,
 ]);
 
+/** Parsed type for {@link PostDataSchema}. */
 export type PostData = z.infer<typeof PostDataSchema>;
+/** Parsed type for {@link PostSchema}. */
 export type Post = z.infer<typeof PostSchema>;
+/** Parsed type for {@link SubredditListingSchema}. */
 export type SubredditListing = z.infer<typeof SubredditListingSchema>;
+/** Parsed type for {@link PostWithCommentsSchema}. */
 export type PostWithComments = z.infer<typeof PostWithCommentsSchema>;
