@@ -1,0 +1,29 @@
+src/cache/cache-layer.ts
+  ac175b3b12ad7654 3-5,7,9,11,13,17-23,27-29,34-39,55-61,75-80,94-98,117-121,125
+typedoc.json
+  ac175b3b12ad7654 1-19
+src/index.ts
+  ac175b3b12ad7654 1-9,27
+package.json
+  ac175b3b12ad7654 24,60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "eefbaf8ddda08cc15236aaedef5586585873950b",
+  "prompts": {
+    "ac175b3b12ad7654": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019d685a-5af3-7a51-be75-01bfb8211cf7",
+        "model": "gpt-5.4"
+      },
+      "human_author": "Angel S. Moreno <angelxmoreno@gmail.com>",
+      "messages": [],
+      "total_additions": 2550,
+      "total_deletions": 20,
+      "accepted_lines": 2554,
+      "overriden_lines": 0
+    }
+  }
+}
