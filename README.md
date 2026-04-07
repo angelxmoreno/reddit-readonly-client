@@ -286,7 +286,7 @@ console.log(`Time until next token: ${client.rateLimiter.getTimeUntilNextToken()
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/reddit-readonly-client.git
+git clone https://github.com/angelxmoreno/reddit-readonly-client.git
 cd reddit-readonly-client
 
 # Install dependencies
