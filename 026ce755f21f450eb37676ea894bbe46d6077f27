@@ -1,0 +1,71 @@
+src/schemas/post.ts
+  ac175b3b12ad7654 1-145
+tests/unit/cache-layer.test.ts
+  ac175b3b12ad7654 1-93
+tests/unit/http-client.test.ts
+  ac175b3b12ad7654 1-123
+package.json
+  ac175b3b12ad7654 1-77
+.npmignore
+  ac175b3b12ad7654 1-37
+src/rate-limit/rate-limiter.ts
+  ac175b3b12ad7654 1-70
+src/schemas/subreddit.ts
+  ac175b3b12ad7654 1-104
+tests/unit/schemas.test.ts
+  ac175b3b12ad7654 1-225
+tsconfig.json
+  ac175b3b12ad7654 1-36
+src/schemas/user.ts
+  ac175b3b12ad7654 1-131
+README.md
+  ac175b3b12ad7654 1-372
+src/schemas/index.ts
+  ac175b3b12ad7654 1-5
+tests/unit/rate-limiter.test.ts
+  ac175b3b12ad7654 1-64
+AGENTS.md
+  ac175b3b12ad7654 1-22
+src/index.ts
+  ac175b3b12ad7654 1-18
+src/utils/http-client.ts
+  ac175b3b12ad7654 1-65
+src/schemas/comment.ts
+  ac175b3b12ad7654 1-108
+LICENSE
+  ac175b3b12ad7654 1-21
+src/schemas/common.ts
+  ac175b3b12ad7654 1-100
+src/cache/cache-layer.ts
+  ac175b3b12ad7654 1-79
+.gitignore
+  ac175b3b12ad7654 1-34
+src/client/reddit-client.ts
+  ac175b3b12ad7654 1-277
+src/client/types.ts
+  ac175b3b12ad7654 1-78
+tests/unit/reddit-client.test.ts
+  ac175b3b12ad7654 1-287
+tests/integration/reddit-client.integration.test.ts
+  ac175b3b12ad7654 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.20",
+  "base_commit_sha": "026ce755f21f450eb37676ea894bbe46d6077f27",
+  "prompts": {
+    "ac175b3b12ad7654": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019d685a-5af3-7a51-be75-01bfb8211cf7",
+        "model": "gpt-5.4"
+      },
+      "human_author": "Angel S. Moreno <angelxmoreno@gmail.com>",
+      "messages": [],
+      "total_additions": 3668,
+      "total_deletions": 268,
+      "accepted_lines": 3400,
+      "overriden_lines": 0
+    }
+  }
+}
