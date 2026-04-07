@@ -1,0 +1,21 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.5",
+  "base_commit_sha": "c729b1073d571231587529bf60aff4cef17140f7",
+  "prompts": {
+    "ac175b3b12ad7654": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019d685a-5af3-7a51-be75-01bfb8211cf7",
+        "model": "gpt-5.4"
+      },
+      "human_author": "Angel S. Moreno",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 2454,
+      "overriden_lines": 0
+    }
+  }
+}
